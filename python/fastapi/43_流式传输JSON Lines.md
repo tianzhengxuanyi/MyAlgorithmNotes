@@ -27,6 +27,8 @@ JSON Lines 每行一个 JSON 对象， Content-Type 为 `application/jsonl`（�
 
 与 JSON 数组（Python list）的区别：不用 `[]` 包裹、不用逗号分隔，而是换行分隔，**可以逐行生成、逐行消费**。
 
+后端返回的是**文本流**，前端需要使用**fetch + ReadableStream**或者第三方库**jsonl-webstream**
+
 技术细节：因为每个对象以换行分隔，内容中不能含字面量换行符，但可以含转义的 `\n`（JSON 标准的一部分），框架会自动处理。
 
 ### 3. 核心写法：用 `yield` 代替 `return`
