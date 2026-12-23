@@ -140,6 +140,11 @@ const pythonSidebar = generateSidebarRoutes(
     ".",
 );
 
+const backendSidebar = generateSidebarRoutes(
+    path.join(process.cwd(), "backend"),
+    ".",
+);
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
     base: "/MyAlgorithmNotes/",
@@ -170,6 +175,7 @@ export default defineConfig({
             { text: "智能体", link: "/agent/" },
             { text: "Vue", link: "/vue/" },
             { text: "Python", link: "/python/" },
+            { text: "后端", link: "/backend/" },
         ],
 
         sidebar: {
@@ -245,6 +251,13 @@ export default defineConfig({
                     text: "Python",
                     link: "/python/index.md",
                     items: pythonSidebar
+                }
+            ],
+            "/backend/": [
+                {
+                    text: "后端",
+                    link: "/backend/index.md",
+                    items: backendSidebar
                 }
             ],
         },
